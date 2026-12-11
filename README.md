@@ -91,18 +91,21 @@ npm run start    # Run production build
 
 ### Completed
 
-- **Section 01 — Foundation.** Light design system with an indigo accent,
-  reusable UI primitives, Supabase client configuration and the application
-  shell.
-- **Section 02 — Authentication & RBAC.** Supabase `profiles` schema with
-  Row-Level Security, login, registration and password reset flows, role guards
-  for **admin**, **staff** and **customer**, customer portal isolation at
-  `/portal`, and admin staff management at `/admin/users`.
+- **Section 01 — Foundation.** Light design system with indigo accent,
+  reusable UI primitives, Supabase client configuration, and application shell.
+- **Section 02 — Authentication & RBAC.** Supabase `profiles` schema with RLS,
+  login/registration/password reset flows, role guards (**admin**, **staff**,
+  **customer**), customer portal isolation at `/portal`, and admin staff
+  management at `/admin/users`.
+- **Section 03 — Dashboard & Navigation.** Executive overview with 4 KPI metric
+  cards and safe Supabase fallbacks, quick actions, growth summary, activity
+  feed, role-aware sidebar navigation with mobile drawer, command bar trigger
+  (`Ctrl+K`), user profile menu, and module route scaffolds.
 
 ### Upcoming
 
-- **Section 03+ — Business modules.** Customers, products, plans,
-  subscriptions, invoices, payments and reporting.
+- **Section 04+ — Business modules.** Customers, Products, Plans,
+  Subscriptions, Invoices, Payments, Discounts, Settings, and reporting.
 
 ---
 
