@@ -1,4 +1,5 @@
-import { LayoutDashboard } from "lucide-react";
+import { CheckCircle2, Circle, LayoutDashboard } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -10,6 +11,44 @@ import {
 export const metadata = {
   title: "Overview",
 };
+
+interface StatusRowProps {
+  title: string;
+  description: string;
+  status: "complete" | "upcoming";
+}
+
+function StatusRow({ title, description, status }: StatusRowProps) {
+  const complete = status === "complete";
+
+  return (
+    <div className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+      <div className="flex items-start gap-3">
+        {complete ? (
+          <CheckCircle2
+            className="mt-0.5 size-4 shrink-0 text-emerald-600"
+            aria-hidden="true"
+          />
+        ) : (
+          <Circle
+            className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+            aria-hidden="true"
+          />
+        )}
+        <div>
+          <p className="text-sm font-medium text-foreground">{title}</p>
+          <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>
+        </div>
+      </div>
+      <Badge
+        variant={complete ? "success" : "outline"}
+        className="shrink-0 self-start"
+      >
+        {complete ? "Completed" : "Upcoming"}
+      </Badge>
+    </div>
+  );
+}
 
 export default function Page() {
   return (
@@ -37,11 +76,39 @@ export default function Page() {
         </CardHeader>
         <CardContent className="pt-6 text-center">
           <p className="text-xs text-muted-foreground">
-            This foundation section sets up the application shell and design
-            system. Business modules arrive in upcoming sections.
+            Business metrics will appear here as customers, products, plans and
+            subscriptions are added in upcoming sections.
           </p>
         </CardContent>
       </Card>
+
+      <section aria-labelledby="project-status-heading">
+        <h2
+          id="project-status-heading"
+          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+        >
+          Project status
+        </h2>
+        <Card className="mt-3">
+          <CardContent className="divide-y divide-border/60 p-0">
+            <StatusRow
+              status="complete"
+              title="Section 01 — Foundation"
+              description="Light design system with an indigo accent, reusable UI primitives, Supabase client configuration and the application shell."
+            />
+            <StatusRow
+              status="complete"
+              title="Section 02 — Authentication & RBAC"
+              description="Supabase profiles schema with RLS, login, registration and password reset flows, role guards for admin, staff and customer, customer portal isolation at /portal, and admin staff management at /admin/users."
+            />
+            <StatusRow
+              status="upcoming"
+              title="Section 03+ — Business modules"
+              description="Customers, products, plans, subscriptions, invoices, payments and reporting."
+            />
+          </CardContent>
+        </Card>
+      </section>
     </div>
   );
 }
