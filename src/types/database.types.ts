@@ -13,6 +13,13 @@ export type VariantStatus = 'active' | 'inactive';
 export type PlanStatus = 'active' | 'inactive' | 'archived';
 export type BillingInterval = 'weekly' | 'monthly' | 'quarterly' | 'yearly';
 export type DiscountType = 'percentage' | 'fixed_amount';
+export type SubscriptionStatus =
+  | 'trialing'
+  | 'active'
+  | 'past_due'
+  | 'paused'
+  | 'canceled';
+export type InvoiceStatus = 'draft' | 'sent' | 'paid' | 'overdue' | 'void';
 
 export interface Database {
   public: {
@@ -329,6 +336,93 @@ export interface Database {
         };
         Relationships: [];
       };
+      subscriptions: {
+        Row: {
+          id: string;
+          customer_id: string;
+          plan_id: string | null;
+          quantity: number;
+          status: SubscriptionStatus;
+          current_period_start: string | null;
+          current_period_end: string | null;
+          next_billing_date: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          customer_id: string;
+          plan_id?: string | null;
+          quantity?: number;
+          status?: SubscriptionStatus;
+          current_period_start?: string | null;
+          current_period_end?: string | null;
+          next_billing_date?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          customer_id?: string;
+          plan_id?: string | null;
+          quantity?: number;
+          status?: SubscriptionStatus;
+          current_period_start?: string | null;
+          current_period_end?: string | null;
+          next_billing_date?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      invoices: {
+        Row: {
+          id: string;
+          invoice_number: string;
+          customer_id: string;
+          subscription_id: string | null;
+          status: InvoiceStatus;
+          currency: string;
+          total: number;
+          amount_paid: number;
+          issued_at: string | null;
+          due_date: string | null;
+          paid_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          invoice_number: string;
+          customer_id: string;
+          subscription_id?: string | null;
+          status?: InvoiceStatus;
+          currency?: string;
+          total?: number;
+          amount_paid?: number;
+          issued_at?: string | null;
+          due_date?: string | null;
+          paid_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          invoice_number?: string;
+          customer_id?: string;
+          subscription_id?: string | null;
+          status?: InvoiceStatus;
+          currency?: string;
+          total?: number;
+          amount_paid?: number;
+          issued_at?: string | null;
+          due_date?: string | null;
+          paid_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -361,6 +455,8 @@ export interface Database {
       plan_status: PlanStatus;
       billing_interval: BillingInterval;
       discount_type: DiscountType;
+      subscription_status: SubscriptionStatus;
+      invoice_status: InvoiceStatus;
     };
   };
 }

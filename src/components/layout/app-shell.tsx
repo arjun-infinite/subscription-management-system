@@ -13,7 +13,7 @@ export function AppShell({
   return (
     <div className="flex h-screen overflow-hidden bg-background text-foreground antialiased">
       <div className="hidden md:flex md:shrink-0">
-        <Sidebar role={profile.role} />
+        <Sidebar role={profile.role} collapsible />
       </div>
 
       <div className="flex flex-1 flex-col overflow-hidden">
