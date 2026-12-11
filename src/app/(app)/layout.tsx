@@ -1,12 +1,21 @@
 import { AppShell } from "@/components/layout/app-shell";
+import { requireRole } from "@/lib/auth/guards";
 
 /**
- * Application layout — wraps all authenticated application pages.
+ * Application layout — wraps all internal (admin/staff) pages inside the route
+ * group `(app)`, which does not affect the URL structure.
  *
- * This is an App Router route group layout (`(app)`). The route group does
- * not affect the URL structure. New pages added inside `src/app/(app)/...`
- * are automatically wrapped in the shell.
+ * Access is enforced here on the server in addition to the request-time proxy.
+ * `instant = false` allows this segment to read the session cookies without a
+ * Suspense boundary under Cache Components.
  */
-export default function AppLayout({ children }: { children: React.ReactNode }) {
-  return <AppShell>{children}</AppShell>;
+export const instant = false;
+
+export default async function AppLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const profile = await requireRole("admin", "staff");
+  return <AppShell profile={profile}>{children}</AppShell>;
 }
